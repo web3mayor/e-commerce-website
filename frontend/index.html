@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home — ShopNaija</title>
+<meta name="description" content="Shop quality products delivered across Nigeria.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="topbar">Free standard delivery on orders over ₦50,000 · Secure payment with Paystack</div>
+<header class="site">
+  <div class="container nav">
+    <a class="logo" href="index.html">Shop<span>Naija</span></a>
+    <button class="menu-btn" aria-label="Open menu">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="orders.html">Orders</a>
+      <a href="login.html" id="account-link">Login</a>
+      <a href="cart.html" class="icon-btn" aria-label="Cart">🛒 Cart<span class="cart-badge">0</span></a>
+    </nav>
+  </div>
+</header>
+<!-- REBRAND NOTES: "ShopNaija" is a placeholder brand. To rebrand, replace the logo text in every page header/footer, the colours in css/style.css (:root variables), the contact details in the footer, and the placeholder SVGs in assets/images/. -->
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="fade-up">
+        <span class="badge">New season offers</span>
+        <h1>Quality products, <em>delivered</em> across Nigeria</h1>
+        <p>Shop fashion, electronics, home essentials and beauty picks with honest prices in naira, fast delivery, and secure Paystack checkout.</p>
+        <a class="btn amber" href="shop.html">Start shopping</a>
+        <a class="btn ghost" href="shop.html?sort=popular" style="margin-left:8px">Best sellers</a>
+      </div>
+      <img src="assets/images/hero-banner.svg" alt="ShopNaija promotional banner">
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-head"><div><h2>Shop by category</h2><p>Find exactly what you need, faster</p></div><a class="link" href="shop.html">View all →</a></div>
+    <div id="category-grid" class="cat-grid"></div>
+  </section>
+
+  <section class="section container">
+    <div class="section-head"><div><h2>Featured products</h2><p>Hand-picked favourites from our store</p></div><a class="link" href="shop.html">Shop all →</a></div>
+    <div id="featured-grid" class="grid"></div>
+  </section>
+
+  <div class="container">
+    <div class="offer">
+      <div>
+        <span class="badge">Limited-time offer</span>
+        <h2>Free delivery over ₦50,000</h2>
+        <p>Stock up and save: standard delivery is free on every order above ₦50,000, anywhere we deliver. Express delivery available at checkout for ₦3,500.</p>
+        <a class="btn" href="shop.html">Shop the offer</a>
+      </div>
+      <img src="assets/images/promo-banner.svg" alt="Promotional offer banner">
+    </div>
+  </div>
+
+  <section class="section container">
+    <div class="section-head"><div><h2>Best sellers</h2><p>What other shoppers are buying</p></div><a class="link" href="shop.html?sort=popular">See more →</a></div>
+    <div id="bestseller-grid" class="grid"></div>
+  </section>
+
+  <section class="section container">
+    <div class="section-head"><div><h2>New arrivals</h2><p>Fresh products just added to the store</p></div><a class="link" href="shop.html?sort=newest">See more →</a></div>
+    <div id="new-grid" class="grid"></div>
+  </section>
+
+  <section class="section container">
+    <div class="section-head"><div><h2>What customers say</h2><p>Real experiences from Nigerian shoppers</p></div></div>
+    <div class="testi-grid">
+      <article class="testi"><div class="stars">★★★★★</div><p>"Ordered on Monday morning and my package arrived in Abuja by Wednesday. The quality matched the photos exactly."</p><b>Adaeze O. — Abuja</b></article>
+      <article class="testi"><div class="stars">★★★★★</div><p>"Paystack checkout was smooth and I could track my order status the whole way. This is how online shopping should feel."</p><b>Tunde A. — Lagos</b></article>
+      <article class="testi"><div class="stars">★★★★☆</div><p>"Good prices in naira and honest delivery fees shown before I paid. Customer support replied within the hour."</p><b>Fatima B. — Kano</b></article>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="newsletter">
+      <h2>Get offers in your inbox</h2>
+      <p>Join the ShopNaija newsletter for new arrivals, price drops and subscriber-only coupons. No spam.</p>
+      <form id="newsletter-form">
+        <input type="email" placeholder="Your email address" required aria-label="Email address">
+        <button class="btn amber" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="site">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Shop<span style="color:var(--amber)">Naija</span></h3>
+        <p>Quality fashion, electronics, home essentials and beauty products, delivered across Nigeria with secure Paystack checkout.</p>
+      </div>
+      <div><h4>Shop</h4>
+        <a href="shop.html">All products</a>
+        <a href="shop.html?sort=newest">New arrivals</a>
+        <a href="shop.html?sort=popular">Best sellers</a>
+        <a href="cart.html">Your cart</a>
+      </div>
+      <div><h4>Account</h4>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+        <a href="account.html">My account</a>
+        <a href="orders.html">Order history</a>
+      </div>
+      <div><h4>Contact</h4>
+        <a href="mailto:support@shopnaija.example">support@shopnaija.example</a>
+        <a href="tel:+2348000000000">+234 800 000 0000</a>
+        <p>Lagos, Nigeria</p>
+        <p><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://x.com" target="_blank" rel="noopener">X (Twitter)</a>
+        <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ShopNaija. All rights reserved.</span>
+      <span>Payments processed securely by Paystack.</span>
+    </div>
+  </div>
+</footer>
+<div id="toast"></div>
+<script src="js/api.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script src="js/products.js"></script>
+</body>
+</html>

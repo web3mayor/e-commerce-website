@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — ShopNaija Admin</title>
+<link rel="stylesheet" href="../frontend/css/style.css">
+<link rel="stylesheet" href="../frontend/css/admin.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-shell">
+<aside class="admin-sidebar" id="admin-sidebar">
+  <div class="admin-logo">Shop<span>Naija</span> Admin</div>
+  <nav class="admin-nav" aria-label="Admin">
+    <a href="dashboard.html">📊 Dashboard</a>
+    <a href="products.html">🛍️ Products</a>
+    <a href="orders.html">🧾 Orders</a>
+    <a href="customers.html">👥 Customers</a>
+    <a href="categories.html">🗂️ Categories</a>
+    <a href="coupons.html">🎟️ Coupons</a>
+    <a href="../frontend/index.html">🏪 View store</a>
+  </nav>
+  <div class="spacer"></div>
+  <div class="admin-user" id="admin-user">Checking session…</div>
+  <button class="logout-btn" id="logout-btn" type="button">Log out</button>
+</aside>
+<main class="admin-main">
+  <div class="admin-topbar">
+    <div style="display:flex;gap:12px;align-items:center">
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu">☰</button>
+      <div><h1>Dashboard</h1><p>Revenue, orders, customers and products at a glance.</p></div>
+    </div>
+  </div>
+  <section class="stats-grid" id="stats-grid" aria-label="Store statistics"></section>
+  <div class="two-col">
+    <section class="panel">
+      <h2>Recent orders</h2>
+      <div id="recent-orders"></div>
+    </section>
+    <section class="panel">
+      <h2>Orders by status</h2>
+      <div id="orders-by-status"></div>
+    </section>
+  </div>
+</main>
+</div>
+<div id="toast"></div>
+<script src="js/admin-api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

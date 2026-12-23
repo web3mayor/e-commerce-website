@@ -1,0 +1,107 @@
+/* ShopNaija Admin — standalone admin styles (loaded after frontend styles) */
+:root{
+  --admin-bg:#f4f6fb; --admin-surface:#ffffff; --admin-ink:#17203a; --admin-muted:#68738f;
+  --admin-line:#e3e8f4; --admin-brand:#0b7a55; --admin-brand-dark:#075c40; --admin-accent:#f5a623;
+  --admin-danger:#d64545; --admin-radius:14px; --admin-shadow:0 6px 24px rgba(23,32,58,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--admin-bg);color:var(--admin-ink)}
+a{color:var(--admin-brand);text-decoration:none}
+.admin-shell{display:flex;min-height:100vh}
+/* Sidebar */
+.admin-sidebar{width:240px;flex:0 0 240px;background:#101a33;color:#dbe4ff;display:flex;flex-direction:column;padding:22px 16px;position:sticky;top:0;height:100vh}
+.admin-logo{font-size:21px;font-weight:800;color:#fff;padding:4px 10px 18px}
+.admin-logo span{color:var(--admin-accent)}
+.admin-nav{display:flex;flex-direction:column;gap:4px}
+.admin-nav a{color:#c3cdea;padding:11px 12px;border-radius:10px;font-size:15px;display:flex;gap:10px;align-items:center}
+.admin-nav a:hover{background:#1a2749;color:#fff}
+.admin-nav a.active{background:var(--admin-brand);color:#fff}
+.admin-sidebar .spacer{flex:1}
+.admin-user{font-size:13px;color:#93a2c8;padding:10px;border-top:1px solid #22315c;margin-top:14px;word-break:break-all}
+.logout-btn{width:100%;margin-top:10px;background:#1a2749;color:#fff;border:1px solid #2b3c6e;padding:10px;border-radius:10px;cursor:pointer;font-size:14px}
+.logout-btn:hover{background:#24345e}
+/* Main */
+.admin-main{flex:1;padding:26px;min-width:0;max-width:1280px;margin:0 auto;width:100%}
+.admin-topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.admin-topbar h1{margin:0;font-size:26px}
+.admin-topbar p{margin:4px 0 0;color:var(--admin-muted);font-size:14px}
+.menu-btn{display:none;background:var(--admin-surface);border:1px solid var(--admin-line);border-radius:10px;padding:9px 13px;cursor:pointer;font-size:16px}
+/* Cards / stats */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:20px}
+.stat-card{background:var(--admin-surface);border:1px solid var(--admin-line);border-radius:var(--admin-radius);padding:18px;box-shadow:var(--admin-shadow)}
+.stat-card .label{color:var(--admin-muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.stat-card .value{font-size:28px;font-weight:800;margin-top:6px}
+.stat-card .hint{color:var(--admin-muted);font-size:13px;margin-top:4px}
+.panel{background:var(--admin-surface);border:1px solid var(--admin-line);border-radius:var(--admin-radius);padding:20px;box-shadow:var(--admin-shadow);margin-bottom:20px}
+.panel h2{margin:0 0 14px;font-size:18px}
+.two-col{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}
+@media(max-width:960px){.two-col{grid-template-columns:1fr}}
+/* Tables */
+.table-wrap{overflow-x:auto}
+table.admin-table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+.admin-table th{text-align:left;color:var(--admin-muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px;border-bottom:1px solid var(--admin-line)}
+.admin-table td{padding:11px 10px;border-bottom:1px solid var(--admin-line);vertical-align:middle}
+.admin-table tr:hover td{background:#f8faff}
+.thumb{width:46px;height:46px;object-fit:cover;border-radius:9px;background:#eef1f9}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;text-transform:capitalize}
+.badge-pending{background:#fff3d6;color:#8a6100}.badge-paid{background:#dcf5e9;color:#075c40}
+.badge-processing{background:#e0e9ff;color:#24479e}.badge-shipped{background:#e6dcff;color:#4b2a9e}
+.badge-delivered{background:#d9f2e2;color:#0b6b3a}.badge-cancelled{background:#fde2e2;color:#9e2a2a}
+.badge-active{background:#dcf5e9;color:#075c40}.badge-inactive{background:#eceff6;color:#68738f}
+.badge-low{background:#fde2e2;color:#9e2a2a}.badge-ok{background:#dcf5e9;color:#075c40}
+/* Forms / buttons */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.toolbar .grow{flex:1;min-width:180px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--admin-line);border-radius:10px;font-size:14px;background:#fff;color:var(--admin-ink);font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(11,122,85,.35);border-color:var(--admin-brand)}
+label{font-size:13px;font-weight:600;color:var(--admin-muted);display:block;margin:0 0 6px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.form-grid .full{grid-column:1/-1}
+.check-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.check-row label{display:flex;gap:7px;align-items:center;color:var(--admin-ink);font-weight:500;margin:0}
+.check-row input{width:auto}
+.btn{display:inline-flex;align-items:center;gap:7px;background:var(--admin-brand);color:#fff;border:0;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--admin-brand-dark)}
+.btn.secondary{background:#eef1f9;color:var(--admin-ink)}
+.btn.secondary:hover{background:#e1e7f5}
+.btn.danger{background:var(--admin-danger)}
+.btn.small{padding:6px 11px;font-size:13px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.inline-num{width:92px;padding:6px 8px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+/* States */
+.state{padding:26px;text-align:center;color:var(--admin-muted);font-size:15px}
+.state.error{color:var(--admin-danger)}
+.spinner{width:34px;height:34px;border:4px solid var(--admin-line);border-top-color:var(--admin-brand);border-radius:50%;margin:0 auto 12px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);background:#101a33;color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.error{background:var(--admin-danger)}
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(16,26,51,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:150}
+.modal-backdrop.open{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:24px}
+.modal h2{margin:0 0 14px}
+.modal .close-row{display:flex;justify-content:flex-end;margin-top:18px;gap:10px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;font-size:14px;margin-bottom:14px}
+.kv dt{color:var(--admin-muted);font-weight:600}.kv dd{margin:0}
+/* Status bars */
+.status-row{display:grid;grid-template-columns:110px 1fr 34px;gap:10px;align-items:center;font-size:14px;padding:6px 0;text-transform:capitalize}
+.status-bar{height:10px;background:#eef1f9;border-radius:999px;overflow:hidden}
+.status-bar i{display:block;height:100%;background:var(--admin-brand);border-radius:999px}
+/* Login */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#101a33,#0b7a55)}
+.login-card{background:#fff;border-radius:18px;padding:32px;max-width:400px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.login-card h1{margin:0 0 6px;font-size:24px}.login-card h1 span{color:var(--admin-accent)}
+.login-card p{color:var(--admin-muted);font-size:14px;margin:0 0 20px}
+.login-card .field{margin-bottom:14px}
+.login-card .btn{width:100%;justify-content:center;padding:13px}
+.form-error{background:#fde2e2;color:#9e2a2a;border-radius:10px;padding:11px 13px;font-size:14px;margin-bottom:14px;display:none}
+.form-error.show{display:block}
+/* Responsive sidebar */
+@media(max-width:860px){
+  .admin-sidebar{position:fixed;left:0;top:0;z-index:120;transform:translateX(-100%);transition:transform .25s;width:250px}
+  .admin-sidebar.open{transform:translateX(0);box-shadow:0 0 60px rgba(0,0,0,.35)}
+  .menu-btn{display:inline-block}
+  .admin-main{padding:18px 14px}
+}

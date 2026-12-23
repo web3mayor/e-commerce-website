@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login — ShopNaija Admin</title>
+<link rel="stylesheet" href="../frontend/css/style.css">
+<link rel="stylesheet" href="../frontend/css/admin.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<main class="login-wrap">
+  <section class="login-card" aria-labelledby="login-title">
+    <h1 id="login-title">Shop<span>Naija</span> Admin</h1>
+    <p>Sign in with your administrator account to manage products, orders and customers.</p>
+    <div class="form-error" id="login-error" role="alert"></div>
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="username" required placeholder="admin@shopnaija.example">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Your admin password">
+      </div>
+      <button class="btn" id="login-btn" type="submit">Sign in to dashboard</button>
+    </form>
+    <p style="margin-top:16px;text-align:center"><a href="../frontend/index.html">← Back to store</a></p>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="js/admin-api.js"></script>
+<script>
+(function () {
+  'use strict';
+  var errorBox = document.getElementById('login-error');
+  var form = document.getElementById('login-form');
+  var btn = document.getElementById('login-btn');
+  function showError(message) {
+    errorBox.textContent = message;
+    errorBox.classList.add('show');
+  }
+  if (new URLSearchParams(location.search).get('denied') === '1') {
+    showError('That account does not have administrator access. Please sign in with an admin account.');
+  }
+  if (AdminAPI.getToken()) {
+    AdminAPI.apiFetch('/auth/me').then(function (data) {
+      var user = (data && data.user) || data;
+      if (user && user.role === 'admin') location.href = 'dashboard.html';
+    }).catch(function () { AdminAPI.clearToken(); });
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errorBox.classList.remove('show');
+    var email = document.getElementById('email').value.trim();
+    var password = document.getElementById('password').value;
+    if (!email || !password) { showError('Please enter your email address and password.'); return; }
+    btn.disabled = true;
+    btn.textContent = 'Signing in…';
+    AdminAPI.apiFetch('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ email: email, password: password })
+    }).then(function (data) {
+      var user = data && data.user;
+      if (!user || user.role !== 'admin') {
+        AdminAPI.clearToken();
+        showError('Access denied: this account is not an administrator. Only admin accounts can use this dashboard.');
+        return;
+      }
+      AdminAPI.setToken(data.token);
+      AdminAPI.toast('Welcome back, ' + (user.name || 'Admin'));
+      location.href = 'dashboard.html';
+    }).catch(function (err) {
+      showError(err.message || 'Sign-in failed. Check your details and try again.');
+    }).finally(function () {
+      btn.disabled = false;
+      btn.textContent = 'Sign in to dashboard';
+    });
+  });
+})();
+</script>
+</body>
+</html>

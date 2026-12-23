@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — ShopNaija</title>
+<meta name="description" content="Shop quality products delivered across Nigeria.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="topbar">Free standard delivery on orders over ₦50,000 · Secure payment with Paystack</div>
+<header class="site">
+  <div class="container nav">
+    <a class="logo" href="index.html">Shop<span>Naija</span></a>
+    <button class="menu-btn" aria-label="Open menu">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="orders.html">Orders</a>
+      <a href="login.html" id="account-link">Login</a>
+      <a href="cart.html" class="icon-btn" aria-label="Cart">🛒 Cart<span class="cart-badge">0</span></a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="page-head"><h1>Checkout</h1><p>Confirm your details and pay securely with Paystack.</p></div>
+  <div id="checkout-wrap" class="mt">
+    <form id="checkout-form">
+      <div class="two-col">
+        <div>
+          <div class="panel mb">
+            <h2 style="color:var(--green);margin-bottom:14px">Contact & delivery</h2>
+            <div class="form-grid">
+              <div class="field"><label>Full name</label><input name="fullName" required autocomplete="name"></div>
+              <div class="field"><label>Email</label><input name="email" type="email" required autocomplete="email"></div>
+              <div class="field"><label>Phone</label><input name="phone" required autocomplete="tel" placeholder="+234…"></div>
+              <div class="field"><label>State</label><input name="state" required></div>
+              <div class="field full"><label>Delivery address</label><input name="address" required autocomplete="street-address"></div>
+              <div class="field"><label>City</label><input name="city" required></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h2 style="color:var(--green);margin-bottom:14px">Shipping method</h2>
+            <label class="radio-card"><input type="radio" name="shippingMethod" value="standard" checked>
+              <span><b>Standard delivery</b><br><span class="muted">₦1,500 · free on orders over ₦50,000 · 2–5 working days</span></span></label>
+            <label class="radio-card"><input type="radio" name="shippingMethod" value="express">
+              <span><b>Express delivery</b><br><span class="muted">₦3,500 · 1–2 working days</span></span></label>
+            <h2 style="color:var(--green);margin:18px 0 10px">Payment</h2>
+            <p class="muted">You will be redirected to Paystack to pay securely by card, bank transfer or USSD in Nigerian Naira. Your order is only marked paid after we verify the payment.</p>
+          </div>
+        </div>
+        <aside class="panel">
+          <h3 style="color:var(--green);margin-bottom:12px">Order summary</h3>
+          <div id="checkout-summary"></div>
+          <button class="btn amber" type="submit" style="width:100%;margin-top:18px">Pay securely with Paystack</button>
+          <a class="btn ghost" href="cart.html" style="width:100%;margin-top:10px">Back to cart</a>
+        </aside>
+      </div>
+    </form>
+  </div>
+</main>
+<footer class="site">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Shop<span style="color:var(--amber)">Naija</span></h3>
+        <p>Quality fashion, electronics, home essentials and beauty products, delivered across Nigeria with secure Paystack checkout.</p>
+      </div>
+      <div><h4>Shop</h4>
+        <a href="shop.html">All products</a>
+        <a href="shop.html?sort=newest">New arrivals</a>
+        <a href="shop.html?sort=popular">Best sellers</a>
+        <a href="cart.html">Your cart</a>
+      </div>
+      <div><h4>Account</h4>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+        <a href="account.html">My account</a>
+        <a href="orders.html">Order history</a>
+      </div>
+      <div><h4>Contact</h4>
+        <a href="mailto:support@shopnaija.example">support@shopnaija.example</a>
+        <a href="tel:+2348000000000">+234 800 000 0000</a>
+        <p>Lagos, Nigeria</p>
+        <p><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://x.com" target="_blank" rel="noopener">X (Twitter)</a>
+        <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ShopNaija. All rights reserved.</span>
+      <span>Payments processed securely by Paystack.</span>
+    </div>
+  </div>
+</footer>
+<div id="toast"></div>
+<script src="js/api.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coupons — ShopNaija Admin</title>
+<link rel="stylesheet" href="../frontend/css/style.css">
+<link rel="stylesheet" href="../frontend/css/admin.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-shell">
+<aside class="admin-sidebar" id="admin-sidebar">
+  <div class="admin-logo">Shop<span>Naija</span> Admin</div>
+  <nav class="admin-nav" aria-label="Admin">
+    <a href="dashboard.html">📊 Dashboard</a>
+    <a href="products.html">🛍️ Products</a>
+    <a href="orders.html">🧾 Orders</a>
+    <a href="customers.html">👥 Customers</a>
+    <a href="categories.html">🗂️ Categories</a>
+    <a href="coupons.html">🎟️ Coupons</a>
+    <a href="../frontend/index.html">🏪 View store</a>
+  </nav>
+  <div class="spacer"></div>
+  <div class="admin-user" id="admin-user">Checking session…</div>
+  <button class="logout-btn" id="logout-btn" type="button">Log out</button>
+</aside>
+<main class="admin-main">
+  <div class="admin-topbar">
+    <div style="display:flex;gap:12px;align-items:center">
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu">☰</button>
+      <div><h1>Coupons</h1><p>Discount codes customers can apply at checkout.</p></div>
+    </div>
+  </div>
+  <section class="panel">
+    <h2 id="form-title">Create a coupon</h2>
+    <form id="coupon-form">
+      <input type="hidden" id="f-id">
+      <div class="form-grid">
+        <div><label for="f-code">Coupon code *</label><input id="f-code" required placeholder="e.g. WELCOME10" style="text-transform:uppercase"></div>
+        <div><label for="f-type">Discount type</label>
+          <select id="f-type"><option value="percentage">Percentage (%)</option><option value="fixed">Fixed amount (₦)</option></select></div>
+        <div><label for="f-value">Discount value *</label><input id="f-value" type="number" min="0" step="1" required placeholder="10"></div>
+        <div><label for="f-min">Minimum subtotal (₦)</label><input id="f-min" type="number" min="0" step="1" value="0"></div>
+        <div><label for="f-expires">Expires on</label><input id="f-expires" type="date"></div>
+        <div class="check-row" style="align-self:end;padding-bottom:10px">
+          <label><input type="checkbox" id="f-active" checked> Active</label>
+        </div>
+      </div>
+      <div class="actions" style="margin-top:16px">
+        <button class="btn" id="save-btn" type="submit">Create coupon</button>
+        <button class="btn secondary" id="reset-btn" type="button">Clear form</button>
+      </div>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>Coupons</h2>
+    <div id="coupons-list"></div>
+  </section>
+</main>
+</div>
+<div id="toast"></div>
+<script src="js/admin-api.js"></script>
+<script src="js/coupons.js"></script>
+</body>
+</html>

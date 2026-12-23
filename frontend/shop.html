@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop — ShopNaija</title>
+<meta name="description" content="Shop quality products delivered across Nigeria.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="topbar">Free standard delivery on orders over ₦50,000 · Secure payment with Paystack</div>
+<header class="site">
+  <div class="container nav">
+    <a class="logo" href="index.html">Shop<span>Naija</span></a>
+    <button class="menu-btn" aria-label="Open menu">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="orders.html">Orders</a>
+      <a href="login.html" id="account-link">Login</a>
+      <a href="cart.html" class="icon-btn" aria-label="Cart">🛒 Cart<span class="cart-badge">0</span></a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="page-head"><h1>Shop</h1><p>Search, filter and sort our full catalogue.</p></div>
+  <form id="shop-filters" class="toolbar">
+    <div class="field"><label for="filter-search">Search</label><input id="filter-search" type="search" placeholder="Search products…"></div>
+    <div class="field"><label for="filter-category">Category</label>
+      <select id="filter-category"><option value="">All categories</option></select></div>
+    <div class="field"><label for="filter-min">Min price (₦)</label><input id="filter-min" type="number" min="0" placeholder="0"></div>
+    <div class="field"><label for="filter-max">Max price (₦)</label><input id="filter-max" type="number" min="0" placeholder="Any"></div>
+    <div class="field"><label for="filter-sort">Sort by</label>
+      <select id="filter-sort">
+        <option value="newest">Newest arrivals</option>
+        <option value="popular">Popularity</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="rating">Highest rated</option>
+      </select></div>
+    <div style="display:flex;gap:9px;align-items:end">
+      <button class="btn" type="submit">Apply filters</button>
+      <button class="btn ghost" type="button" id="clear-filters">Clear</button>
+    </div>
+  </form>
+  <p id="shop-meta" class="muted mb"></p>
+  <div id="shop-grid" class="grid"></div>
+  <div style="text-align:center;margin:30px 0">
+    <button id="load-more" class="btn ghost" style="display:none">Load more products</button>
+  </div>
+</main>
+<footer class="site">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Shop<span style="color:var(--amber)">Naija</span></h3>
+        <p>Quality fashion, electronics, home essentials and beauty products, delivered across Nigeria with secure Paystack checkout.</p>
+      </div>
+      <div><h4>Shop</h4>
+        <a href="shop.html">All products</a>
+        <a href="shop.html?sort=newest">New arrivals</a>
+        <a href="shop.html?sort=popular">Best sellers</a>
+        <a href="cart.html">Your cart</a>
+      </div>
+      <div><h4>Account</h4>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+        <a href="account.html">My account</a>
+        <a href="orders.html">Order history</a>
+      </div>
+      <div><h4>Contact</h4>
+        <a href="mailto:support@shopnaija.example">support@shopnaija.example</a>
+        <a href="tel:+2348000000000">+234 800 000 0000</a>
+        <p>Lagos, Nigeria</p>
+        <p><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://x.com" target="_blank" rel="noopener">X (Twitter)</a>
+        <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ShopNaija. All rights reserved.</span>
+      <span>Payments processed securely by Paystack.</span>
+    </div>
+  </div>
+</footer>
+<div id="toast"></div>
+<script src="js/api.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script src="js/products.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orders — ShopNaija Admin</title>
+<link rel="stylesheet" href="../frontend/css/style.css">
+<link rel="stylesheet" href="../frontend/css/admin.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-shell">
+<aside class="admin-sidebar" id="admin-sidebar">
+  <div class="admin-logo">Shop<span>Naija</span> Admin</div>
+  <nav class="admin-nav" aria-label="Admin">
+    <a href="dashboard.html">📊 Dashboard</a>
+    <a href="products.html">🛍️ Products</a>
+    <a href="orders.html">🧾 Orders</a>
+    <a href="customers.html">👥 Customers</a>
+    <a href="categories.html">🗂️ Categories</a>
+    <a href="coupons.html">🎟️ Coupons</a>
+    <a href="../frontend/index.html">🏪 View store</a>
+  </nav>
+  <div class="spacer"></div>
+  <div class="admin-user" id="admin-user">Checking session…</div>
+  <button class="logout-btn" id="logout-btn" type="button">Log out</button>
+</aside>
+<main class="admin-main">
+  <div class="admin-topbar">
+    <div style="display:flex;gap:12px;align-items:center">
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu">☰</button>
+      <div><h1>Orders</h1><p>Review orders and move them through fulfilment.</p></div>
+    </div>
+  </div>
+  <section class="panel">
+    <h2>Orders</h2>
+    <div class="toolbar">
+      <div class="grow">
+        <label for="status-filter">Filter by status</label>
+        <select id="status-filter">
+          <option value="">All statuses</option>
+          <option value="pending">Pending payment</option>
+          <option value="paid">Paid</option>
+          <option value="processing">Processing</option>
+          <option value="shipped">Shipped</option>
+          <option value="delivered">Delivered</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+    </div>
+    <div id="orders-list"></div>
+  </section>
+  <div class="modal-backdrop" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+    <div class="modal">
+      <h2 id="order-modal-title">Order detail</h2>
+      <div id="order-detail"></div>
+      <div class="close-row"><button class="btn secondary" id="order-modal-close" type="button">Close</button></div>
+    </div>
+  </div>
+</main>
+</div>
+<div id="toast"></div>
+<script src="js/admin-api.js"></script>
+<script src="js/orders.js"></script>
+</body>
+</html>

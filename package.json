@@ -1,0 +1,37 @@
+{
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.5.1",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.9.14"
+  },
+  "description": "Production-oriented e-commerce website: Express + MongoDB backend, vanilla JS frontend, Paystack payments (NGN).",
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "ecommerce",
+    "express",
+    "mongodb",
+    "paystack"
+  ],
+  "license": "UNLICENSED",
+  "main": "backend/server.js",
+  "name": "ecommerce-website",
+  "private": true,
+  "scripts": {
+    "dev": "nodemon backend/server.js",
+    "seed": "node backend/seed.js",
+    "start": "node backend/server.js"
+  },
+  "version": "1.0.0"
+}

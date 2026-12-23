@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products — ShopNaija Admin</title>
+<link rel="stylesheet" href="../frontend/css/style.css">
+<link rel="stylesheet" href="../frontend/css/admin.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-shell">
+<aside class="admin-sidebar" id="admin-sidebar">
+  <div class="admin-logo">Shop<span>Naija</span> Admin</div>
+  <nav class="admin-nav" aria-label="Admin">
+    <a href="dashboard.html">📊 Dashboard</a>
+    <a href="products.html">🛍️ Products</a>
+    <a href="orders.html">🧾 Orders</a>
+    <a href="customers.html">👥 Customers</a>
+    <a href="categories.html">🗂️ Categories</a>
+    <a href="coupons.html">🎟️ Coupons</a>
+    <a href="../frontend/index.html">🏪 View store</a>
+  </nav>
+  <div class="spacer"></div>
+  <div class="admin-user" id="admin-user">Checking session…</div>
+  <button class="logout-btn" id="logout-btn" type="button">Log out</button>
+</aside>
+<main class="admin-main">
+  <div class="admin-topbar">
+    <div style="display:flex;gap:12px;align-items:center">
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu">☰</button>
+      <div><h1>Products</h1><p>Add, edit, price and stock the products in your store.</p></div>
+    </div>
+  </div>
+  <section class="panel">
+    <h2 id="form-title">Add a product</h2>
+    <form id="product-form">
+      <input type="hidden" id="f-id">
+      <div class="form-grid">
+        <div><label for="f-name">Product name *</label><input id="f-name" required placeholder="e.g. Ankara Tote Bag"></div>
+        <div><label for="f-category">Category</label><select id="f-category"><option value="">Select category</option></select></div>
+        <div><label for="f-price">Price (₦) *</label><input id="f-price" type="number" min="0" step="1" required placeholder="15000"></div>
+        <div><label for="f-compare">Compare-at price (₦)</label><input id="f-compare" type="number" min="0" step="1" placeholder="Optional discount anchor"></div>
+        <div><label for="f-stock">Stock *</label><input id="f-stock" type="number" min="0" step="1" required value="0"></div>
+        <div><label for="f-rating">Rating (0–5)</label><input id="f-rating" type="number" min="0" max="5" step="0.1" placeholder="0"></div>
+        <div class="full"><label for="f-description">Description</label><textarea id="f-description" rows="3" placeholder="What is it, who is it for, key features…"></textarea></div>
+        <div><label for="f-image-file">Upload product image</label><input id="f-image-file" type="file" accept="image/*"></div>
+        <div><label for="f-image-url">…or paste an image URL</label><input id="f-image-url" type="url" placeholder="https://…"></div>
+        <div class="full"><label for="f-images">Image URLs (one per line)</label><textarea id="f-images" rows="2" placeholder="Uploaded/pasted image URLs appear here"></textarea></div>
+        <div class="full check-row">
+          <label><input type="checkbox" id="f-featured"> Featured</label>
+          <label><input type="checkbox" id="f-bestseller"> Best seller</label>
+          <label><input type="checkbox" id="f-isnew"> New arrival</label>
+        </div>
+      </div>
+      <div class="actions" style="margin-top:16px">
+        <button class="btn" id="save-btn" type="submit">Add product</button>
+        <button class="btn secondary" id="reset-btn" type="button">Clear form</button>
+      </div>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>Products</h2>
+    <div class="toolbar">
+      <div class="grow"><input id="search" type="search" placeholder="Search products by name…"></div>
+      <button class="btn secondary" id="search-btn" type="button">Search</button>
+    </div>
+    <div id="products-list"></div>
+    <div class="toolbar" style="margin-top:14px">
+      <button class="btn secondary small" id="prev-btn" type="button">← Previous</button>
+      <span id="page-info" style="color:var(--admin-muted);font-size:14px"></span>
+      <button class="btn secondary small" id="next-btn" type="button">Next →</button>
+    </div>
+  </section>
+</main>
+</div>
+<div id="toast"></div>
+<script src="js/admin-api.js"></script>
+<script src="js/products.js"></script>
+</body>
+</html>

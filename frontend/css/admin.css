@@ -1,0 +1,55 @@
+/* Shared admin styles — generic class names for the admin dashboard pages. */
+:root{--green:#0b3d2e;--green2:#0f513c;--amber:#f59e0b;--ink:#17201c;--muted:#66736c;--bg:#f4f6f2;--card:#fff;--line:#e3e7df;--danger:#b91c1c;--radius:16px;--shadow:0 10px 30px rgba(11,61,46,.10)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.admin-layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.sidebar{background:var(--green);color:#d9f3e8;padding:24px 18px;position:sticky;top:0;height:100vh}
+.sidebar .logo{color:#fff;font-size:24px;font-weight:900;margin-bottom:26px}
+.sidebar .logo span{color:var(--amber)}
+.sidebar a{display:block;padding:11px 13px;border-radius:11px;margin-bottom:5px;font-weight:600}
+.sidebar a:hover,.sidebar a.active{background:rgba(255,255,255,.12);color:#fff}
+.admin-main{padding:28px;min-width:0}
+.admin-topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.admin-topbar h1{color:var(--green);font-size:29px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.stat-card small{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px;font-size:12px}
+.stat-card b{display:block;font-size:29px;color:var(--green);margin-top:5px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:20px}
+.table-wrap{overflow-x:auto}
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table th{text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px;padding:11px;border-bottom:2px solid var(--line)}
+.table td{padding:12px 11px;border-bottom:1px solid var(--line);vertical-align:middle}
+.table tr:hover td{background:#fafbf7}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--green);color:#fff;border:0;border-radius:11px;padding:10px 17px;font-weight:700;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--green2)}
+.btn.amber{background:var(--amber);color:#231400}
+.btn.ghost{background:#fff;color:var(--green);border:1px solid var(--line)}
+.btn.danger{background:var(--danger)}
+.btn.small{padding:7px 12px;font-size:13px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.badge,.status{display:inline-block;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;background:#fef3c7;color:#92400e;text-transform:capitalize}
+.status.paid,.status.delivered{background:#dcfce7;color:#166534}
+.status.processing,.status.shipped{background:#dbeafe;color:#1e40af}
+.status.cancelled{background:#fee2e2;color:#991b1b}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--green);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;outline:none;font:inherit}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .full{grid-column:1/-1}
+.toolbar{display:flex;gap:11px;flex-wrap:wrap;margin-bottom:16px}
+.toolbar input,.toolbar select{padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;font:inherit}
+.state{border:1px dashed #cbd5c9;border-radius:var(--radius);padding:38px 22px;text-align:center;color:var(--muted);background:#fff}
+.spinner{width:40px;height:40px;border:4px solid var(--line);border-top-color:var(--green);border-radius:50%;margin:0 auto 13px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--green);color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:100}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.error{background:var(--danger)}
+@media(max-width:900px){
+  .admin-layout{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto}
+  .sidebar a{display:inline-block}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .admin-main{padding:18px}
+}
+@media(max-width:520px){.stat-grid,.form-grid{grid-template-columns:1fr}}
